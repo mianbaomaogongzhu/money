@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-11-28",
+    "lastUpdated": "2026-11-30",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -2827,6 +2827,16 @@
       "category": "subscription",
       "note": "Claude\u8ba2\u9605\u8d39",
       "month": "2026-11"
+    },
+    {
+      "id": "txn_20261130_001",
+      "date": "2026-11-30",
+      "amount": 175,
+      "currency": "CNY",
+      "convertedAmount": 175,
+      "category": "shopping",
+      "note": "\u5b54\u96c0\u7fbd\u6bdb\u6212\u6307\uff084100\u65e5\u5143\uff09",
+      "month": "2026-11"
     }
   ],
   "monthlyBudget": null,
@@ -2837,9 +2847,9 @@
     }
   },
   "stats": {
-    "totalEntries": 234,
-    "totalSpentCNY": 46466.8,
+    "totalEntries": 235,
+    "totalSpentCNY": 46641.8,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-11-28"
+    "lastEntry": "2026-11-30"
   }
 }

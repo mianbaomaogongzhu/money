@@ -2901,6 +2901,16 @@
       "category": "subscription",
       "note": "\u5145API\u989d\u5ea6\uff08\u7b2c\u4e09\u6b21\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261202_004",
+      "date": "2026-12-02",
+      "amount": 4.16,
+      "currency": "CNY",
+      "convertedAmount": 4.16,
+      "category": "food",
+      "note": "\u996e\u6599",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -2911,8 +2921,8 @@
     }
   },
   "stats": {
-    "totalEntries": 241,
-    "totalSpentCNY": 46912.32,
+    "totalEntries": 242,
+    "totalSpentCNY": 46916.48,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-02"
   }

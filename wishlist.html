@@ -19,7 +19,6 @@
     --text-light: #8a7a6a;
     --border: #f0e0d0;
     --green: #7cb87c;
-    --red: #d47c7c;
     --shadow: 0 2px 12px rgba(180,150,120,0.12);
   }
 
@@ -64,49 +63,54 @@
     font-size: 15px; font-weight: 700; margin-bottom: 14px;
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
-  .card-title .count { font-size: 12px; font-weight: 400; color: var(--text-light); }
+  .card-title .count { font-size: 12px; font-weight: 400; color: var(--text-light); white-space: nowrap; }
 
-  .wish-list { display: flex; flex-direction: column; gap: 8px; }
+  .category-bar {
+    display: flex; height: 10px; border-radius: 5px; overflow: hidden;
+    margin-bottom: 12px; background: var(--border);
+  }
+  .category-bar .seg { height: 100%; }
+  .category-list { display: flex; flex-direction: column; gap: 8px; }
+  .category-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-radius: 10px; background: var(--bg);
+    font-size: 14px; color: inherit; text-decoration: none;
+  }
+  .category-item .left { display: flex; align-items: center; gap: 8px; }
+  .category-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .category-item .num { font-size: 12px; color: var(--text-light); }
+  .category-item .amount { font-weight: 700; color: var(--accent2); }
+  .category-item .pct { font-size: 12px; font-weight: 400; color: var(--text-light); margin-left: 6px; }
 
-  .wish {
-    padding: 12px;
-    border-radius: 12px;
-    background: var(--bg);
-    font-size: 14px;
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .wish { background: var(--bg); border-radius: 12px; overflow: hidden; min-width: 0; }
+  .wish .pic {
+    width: 100%; aspect-ratio: 1 / 1; display: block; object-fit: cover;
+    background: var(--border); cursor: zoom-in;
   }
-  .wish-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  .wish-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
-  .wish-emoji { font-size: 20px; width: 32px; text-align: center; flex-shrink: 0; }
-  .wish-name { font-weight: 500; word-break: break-word; }
-  .wish-date { font-size: 11px; color: var(--text-light); margin-top: 2px; }
-  .wish-price { text-align: right; flex-shrink: 0; }
-  .wish-price .cny { font-weight: 700; color: var(--accent2); }
-  .wish-price .orig { font-size: 11px; color: var(--text-light); }
-  .wish-reason {
-    margin: 8px 0 0 42px;
-    font-size: 12px; color: var(--text-light); line-height: 1.5;
+  .wish .nopic {
+    width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+    font-size: 44px; background: var(--border);
   }
-  .wish-link { margin: 4px 0 0 42px; font-size: 12px; }
-  .wish-link a { color: var(--accent2); }
+  .wish .body { padding: 10px; }
+  .wish .name { font-size: 14px; font-weight: 500; word-break: break-word; line-height: 1.4; }
+  .wish .price { margin-top: 4px; font-weight: 700; color: var(--accent2); font-size: 15px; }
+  .wish .orig { font-size: 11px; font-weight: 400; color: var(--text-light); margin-left: 4px; }
+  .wish .note { margin-top: 6px; font-size: 12px; color: var(--text-light); line-height: 1.5; word-break: break-word; }
+  .wish .meta { margin-top: 6px; font-size: 11px; color: var(--text-light); }
+  .wish .meta a { color: var(--accent2); }
 
-  .cool-bar {
-    margin: 10px 0 0 42px;
-    height: 6px; border-radius: 3px;
-    background: var(--border); overflow: hidden;
+  .got-list { display: flex; flex-direction: column; gap: 6px; }
+  .got {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 14px;
   }
-  .cool-bar .fill {
-    height: 100%; border-radius: 3px;
-    background: linear-gradient(90deg, #a8c8e8, #7ca8d4);
-  }
-  .cool-text { margin: 4px 0 0 42px; font-size: 11px; color: var(--text-light); }
-
-  .ready .cool-text { color: var(--accent2); font-weight: 500; }
-  .dropped .wish-price .cny { color: var(--green); text-decoration: line-through; }
-  .bought .wish-price .cny { color: var(--red); }
-
-  .rules {
-    font-size: 12px; color: var(--text-light); line-height: 1.8;
-  }
+  .got .left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .got .thumb { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; background: var(--border); }
+  .got .thumb-e { width: 36px; text-align: center; font-size: 20px; flex-shrink: 0; }
+  .got .gname { font-weight: 500; word-break: break-word; }
+  .got .gdate { font-size: 11px; color: var(--text-light); }
+  .got .gprice { font-weight: 700; color: var(--green); flex-shrink: 0; }
 
   .empty-state { text-align: center; padding: 40px 20px; color: var(--text-light); }
   .empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
@@ -116,6 +120,14 @@
   .footer a { color: var(--accent2); text-decoration: none; }
 
   .loading { text-align: center; padding: 60px; color: var(--text-light); font-size: 16px; }
+
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(60,45,30,0.85);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 10; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
 
   @keyframes fadeIn {
     from { opacity: 0; transform: translateY(8px); }
@@ -128,7 +140,7 @@
 
 <div class="header">
   <h1>🎀 面包猫的心愿单</h1>
-  <div class="subtitle">想要的先放进来冷静一下 · 小苏帮你看着喵</div>
+  <div class="subtitle">真正想要的东西都在这里 · 乱花钱之前先看一眼喵</div>
 </div>
 
 <div id="app">
@@ -137,17 +149,23 @@
 
 <div class="footer">
   <a href="./">← 回记账本</a><br>
-  小苏打 × 可颂喵公主 · 心愿单 v1.0<br>
+  小苏打 × 可颂喵公主 · 心愿单<br>
   <span id="lastUpdate"></span>
 </div>
 
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+
 <script>
 const DATA_URL = 'https://raw.githubusercontent.com/mianbaomaogongzhu/money/main/wishlist.json';
+const CAT_COLORS = [
+  '#e8a0a8', '#e8a87c', '#7ca8d4', '#7cb87c',
+  '#b87cb8', '#d4b87c', '#7cd4c8', '#8a8ad4',
+  '#d47c7c', '#c49a6c', '#d47ca8', '#b8937a'
+];
 const CURRENCY_SYMBOLS = {
   'CNY': '¥', 'JPY': '¥', 'KRW': '₩', 'USD': '$',
   'EUR': '€', 'GBP': '£', 'HKD': 'HK$', 'TWD': 'NT$'
 };
-const DAY = 86400000;
 
 let data = null;
 
@@ -157,25 +175,164 @@ function esc(s) {
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-function todayStr() {
-  const d = new Date();
-  const p = n => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
-
-function dayNum(s) { return Date.parse(s + 'T00:00:00Z') / DAY; }
+function money(n) { return '¥' + Math.round(n).toLocaleString('en-US'); }
 
 function fmtDate(s) {
   if (!s) return '';
-  const [y, m, d] = s.split('-');
-  return `${parseInt(m)}月${parseInt(d)}日`;
+  const p = s.split('-');
+  return `${parseInt(p[1])}月${parseInt(p[2])}日`;
 }
 
 function catInfo(k) {
   return (data.categories && data.categories[k]) || { emoji: '🐱', name: k || '其他' };
 }
 
+function hasPrice(i) { return i.priceCNY != null; }
 function sum(arr) { return arr.reduce((s, i) => s + (Number(i.priceCNY) || 0), 0); }
+
+function priceHTML(it) {
+  if (!hasPrice(it)) return '<div class="price" style="color:var(--text-light);font-weight:400;font-size:13px">价格还没查</div>';
+  const base = (data.meta && data.meta.baseCurrency) || 'CNY';
+  const orig = it.currency && it.currency !== base && it.price != null
+    ? `<span class="orig">${CURRENCY_SYMBOLS[it.currency] || ''}${Number(it.price).toLocaleString('en-US')} ${esc(it.currency)}</span>` : '';
+  return `<div class="price">${money(it.priceCNY)}${orig}</div>`;
+}
+
+function wishHTML(it) {
+  const c = catInfo(it.category);
+  const pic = it.photo
+    ? `<img class="pic" src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy" onclick="openPic(this.src)">`
+    : `<div class="nopic">${c.emoji}</div>`;
+  return `
+    <div class="wish">
+      ${pic}
+      <div class="body">
+        <div class="name">${it.star ? '⭐ ' : ''}${esc(it.name)}</div>
+        ${priceHTML(it)}
+        ${it.note ? `<div class="note">💭 ${esc(it.note)}</div>` : ''}
+        <div class="meta">${fmtDate(it.addedDate)} 记下${it.link ? ` · <a href="${esc(it.link)}" target="_blank" rel="noopener">链接</a>` : ''}</div>
+      </div>
+    </div>`;
+}
+
+function gotHTML(it) {
+  const c = catInfo(it.category);
+  const thumb = it.photo
+    ? `<img class="thumb" src="${esc(it.photo)}" alt="" loading="lazy">`
+    : `<div class="thumb-e">${c.emoji}</div>`;
+  return `
+    <div class="got">
+      <div class="left">
+        ${thumb}
+        <div>
+          <div class="gname">${esc(it.name)}</div>
+          <div class="gdate">${esc(c.name)}${it.boughtDate ? ' · ' + fmtDate(it.boughtDate) + ' 买到' : ''}</div>
+        </div>
+      </div>
+      ${hasPrice(it) ? `<div class="gprice">${money(it.priceCNY)}</div>` : ''}
+    </div>`;
+}
+
+function render() {
+  const items = data.items || [];
+  const want = items.filter(i => i.status !== 'bought');
+  const got = items.filter(i => i.status === 'bought')
+    .sort((a, b) => (b.boughtDate || '').localeCompare(a.boughtDate || ''));
+  const total = sum(want);
+  const unpriced = want.filter(i => !hasPrice(i)).length;
+
+  const groups = {};
+  want.forEach(i => { const k = i.category || 'other'; (groups[k] = groups[k] || []).push(i); });
+  const cats = Object.keys(groups).map(k => ({
+    key: k, info: catInfo(k), list: groups[k], total: sum(groups[k])
+  })).sort((a, b) => b.total - a.total || b.list.length - a.list.length);
+  cats.forEach((c, i) => {
+    c.color = CAT_COLORS[i % CAT_COLORS.length];
+    c.list.sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || (b.addedDate || '').localeCompare(a.addedDate || ''));
+    const up = c.list.filter(i => !hasPrice(i)).length;
+    c.amountText = c.total === 0 && up ? '还没标价' : money(c.total);
+  });
+
+  let html = `
+    <div class="summary-card animate-in">
+      <div class="total-label">想要的东西一共需要</div>
+      <div class="total-amount">${money(total)}</div>
+      <div class="stats-row">
+        <span>🎀 ${want.length} 件</span>
+        <span>🗂️ ${cats.length} 个分类</span>
+        ${unpriced ? `<span>❔ ${unpriced} 件还没标价</span>` : ''}
+      </div>
+    </div>`;
+
+  if (!want.length) {
+    html += `
+      <div class="card animate-in">
+        <div class="empty-state">
+          <div class="emoji">🎀</div>
+          <div class="msg">心愿单还是空的喵～<br>拍照发给小苏，小苏帮你贴上来！</div>
+        </div>
+      </div>`;
+  } else {
+    const stars = want.filter(i => i.star)
+      .sort((a, b) => (b.addedDate || '').localeCompare(a.addedDate || ''));
+    if (stars.length) {
+      html += `
+        <div class="card animate-in">
+          <div class="card-title"><span>⭐ 最想要</span><span class="count">${stars.length} 件 · ${money(sum(stars))}</span></div>
+          <div class="grid">${stars.map(wishHTML).join('')}</div>
+        </div>`;
+    }
+
+    html += `
+      <div class="card animate-in">
+        <div class="card-title"><span>🗂️ 各分类需要的钱</span></div>
+        ${total > 0 ? `<div class="category-bar">${cats.map(c =>
+          `<div class="seg" style="width:${(c.total / total * 100).toFixed(2)}%;background:${c.color}"></div>`).join('')}</div>` : ''}
+        <div class="category-list">
+          ${cats.map(c => `
+            <a class="category-item" href="#cat-${esc(c.key)}">
+              <span class="left">
+                <span class="dot" style="background:${c.color}"></span>
+                <span>${c.info.emoji} ${esc(c.info.name)}</span>
+                <span class="num">${c.list.length} 件</span>
+              </span>
+              <span class="amount">${c.amountText}${c.total > 0 ? `<span class="pct">${(c.total / total * 100).toFixed(0)}%</span>` : ''}</span>
+            </a>`).join('')}
+        </div>
+      </div>`;
+
+    cats.forEach(c => {
+      html += `
+        <div class="card animate-in" id="cat-${esc(c.key)}">
+          <div class="card-title">
+            <span>${c.info.emoji} ${esc(c.info.name)}</span>
+            <span class="count">${c.list.length} 件 · ${c.amountText}</span>
+          </div>
+          <div class="grid">${c.list.map(wishHTML).join('')}</div>
+        </div>`;
+    });
+  }
+
+  if (got.length) {
+    html += `
+      <div class="card animate-in">
+        <div class="card-title"><span>🎉 已经买到的</span><span class="count">${got.length} 件</span></div>
+        <div class="got-list">${got.map(gotHTML).join('')}</div>
+      </div>`;
+  }
+
+  document.getElementById('app').innerHTML = html;
+  document.getElementById('lastUpdate').textContent =
+    data.meta && data.meta.lastUpdated ? `最后更新：${data.meta.lastUpdated}` : '';
+}
+
+function openPic(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightbox').addEventListener('click', function () {
+  this.classList.remove('open');
+});
 
 async function load() {
   try {
@@ -186,115 +343,6 @@ async function load() {
     document.getElementById('app').innerHTML =
       '<div class="empty-state"><div class="emoji">😿</div><div class="msg">心愿单加载失败喵...<br>请刷新重试</div></div>';
   }
-}
-
-function itemHTML(it, kind) {
-  const c = catInfo(it.category);
-  const sym = CURRENCY_SYMBOLS[it.currency] || '';
-  const showOrig = it.currency && it.currency !== (data.meta.baseCurrency || 'CNY');
-  let extra = '';
-
-  if (kind === 'cooling' || kind === 'ready') {
-    const total = Math.max(1, dayNum(it.coolUntil) - dayNum(it.addedDate));
-    const passed = Math.min(total, Math.max(0, dayNum(todayStr()) - dayNum(it.addedDate)));
-    const left = Math.max(0, dayNum(it.coolUntil) - dayNum(todayStr()));
-    extra += `<div class="cool-bar"><div class="fill" style="width:${(passed / total * 100).toFixed(0)}%"></div></div>`;
-    extra += kind === 'ready'
-      ? `<div class="cool-text">✨ 冷静期结束啦，面包猫还想要吗？</div>`
-      : `<div class="cool-text">❄️ 还要冷静 ${left} 天（${fmtDate(it.coolUntil)} 解冻）</div>`;
-  }
-  if (kind === 'bought' && it.decidedDate) {
-    extra += `<div class="cool-text">🛍️ ${fmtDate(it.decidedDate)} 想清楚后买了</div>`;
-  }
-  if (kind === 'dropped' && it.decidedDate) {
-    extra += `<div class="cool-text">🏆 ${fmtDate(it.decidedDate)} 决定不要了，省下来啦</div>`;
-  }
-
-  return `
-    <div class="wish ${kind}">
-      <div class="wish-top">
-        <div class="wish-left">
-          <div class="wish-emoji">${c.emoji}</div>
-          <div>
-            <div class="wish-name">${esc(it.name)}</div>
-            <div class="wish-date">${esc(c.name)} · ${fmtDate(it.addedDate)} 放进来</div>
-          </div>
-        </div>
-        <div class="wish-price">
-          <div class="cny">${it.priceCNY != null ? '¥' + Number(it.priceCNY).toFixed(2) : '价格待定'}</div>
-          ${showOrig && it.price != null ? `<div class="orig">${sym}${Number(it.price).toLocaleString()} ${esc(it.currency)}</div>` : ''}
-        </div>
-      </div>
-      ${it.reason ? `<div class="wish-reason">💭 ${esc(it.reason)}</div>` : ''}
-      ${it.link ? `<div class="wish-link">🔗 <a href="${esc(it.link)}" target="_blank" rel="noopener">链接</a></div>` : ''}
-      ${extra}
-    </div>`;
-}
-
-function section(title, list, kind, emptyMsg) {
-  if (!list.length && !emptyMsg) return '';
-  return `
-    <div class="card animate-in">
-      <div class="card-title"><span>${title}</span><span class="count">${list.length} 件 · ¥${sum(list).toFixed(2)}</span></div>
-      <div class="wish-list">
-        ${list.length ? list.map(i => itemHTML(i, kind)).join('') : `<div class="cool-text" style="margin:0">${emptyMsg}</div>`}
-      </div>
-    </div>`;
-}
-
-function render() {
-  const items = data.items || [];
-  const today = dayNum(todayStr());
-  const active = items.filter(i => i.status === 'cooling');
-  const cooling = active.filter(i => dayNum(i.coolUntil) > today)
-    .sort((a, b) => a.coolUntil.localeCompare(b.coolUntil));
-  const ready = active.filter(i => dayNum(i.coolUntil) <= today)
-    .sort((a, b) => a.coolUntil.localeCompare(b.coolUntil));
-  const bought = items.filter(i => i.status === 'bought')
-    .sort((a, b) => (b.decidedDate || '').localeCompare(a.decidedDate || ''));
-  const dropped = items.filter(i => i.status === 'dropped')
-    .sort((a, b) => (b.decidedDate || '').localeCompare(a.decidedDate || ''));
-
-  let html = `
-    <div class="summary-card animate-in">
-      <div class="total-label">🏆 忍住省下的钱</div>
-      <div class="total-amount">¥${sum(dropped).toFixed(2)}</div>
-      <div class="stats-row">
-        <span>❄️ 冷静中 ${cooling.length} 件</span>
-        <span>✨ 待决定 ${ready.length} 件</span>
-        <span>🛍️ 买了 ${bought.length} 件</span>
-      </div>
-    </div>`;
-
-  if (!items.length) {
-    html += `
-      <div class="card animate-in">
-        <div class="empty-state">
-          <div class="emoji">🎀</div>
-          <div class="msg">心愿单还是空的喵～<br>想买什么先告诉小苏，放进来冷静一下！</div>
-        </div>
-      </div>`;
-  } else {
-    html += section('✨ 冷静期结束 · 等面包猫决定', ready, 'ready');
-    html += section('❄️ 冷静中', cooling, 'cooling');
-    html += section('🏆 忍住了！', dropped, 'dropped');
-    html += section('🛍️ 想清楚后买了', bought, 'bought');
-  }
-
-  const rules = (data.coolingRules || []).map((r, idx, arr) => {
-    const lo = idx === 0 ? 0 : arr[idx - 1].maxCNY;
-    const range = r.maxCNY == null ? `¥${lo} 以上` : (lo ? `¥${lo}–${r.maxCNY - 1}` : `¥${r.maxCNY} 以下`);
-    return `${r.label || ''}（${range}）→ 冷静 ${r.days} 天`;
-  }).join('<br>');
-  html += `
-    <div class="card animate-in">
-      <div class="card-title"><span>📜 冷静期规则</span></div>
-      <div class="rules">${rules}<br>冷静期满了还想要 → 买！小苏帮你记账<br>不想要了 → 这笔钱算进「忍住省下的钱」🏆</div>
-    </div>`;
-
-  document.getElementById('app').innerHTML = html;
-  document.getElementById('lastUpdate').textContent =
-    data.meta && data.meta.lastUpdated ? `最后更新：${data.meta.lastUpdated}` : '';
 }
 
 load();

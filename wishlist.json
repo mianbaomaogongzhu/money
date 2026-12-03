@@ -7,24 +7,35 @@
     "lastUpdated": "2026-12-03",
     "updatedBy": "小苏"
   },
-  "coolingRules": [
-    {"maxCNY": 200, "days": 3, "label": "小件"},
-    {"maxCNY": 1000, "days": 7, "label": "中件"},
-    {"maxCNY": null, "days": 14, "label": "大件"}
-  ],
   "categories": {
-    "food":          {"emoji": "🍱", "name": "餐饮"},
-    "transport":     {"emoji": "🚃", "name": "交通"},
-    "housing":       {"emoji": "🏠", "name": "住房水电"},
-    "education":     {"emoji": "📚", "name": "学习"},
-    "entertainment": {"emoji": "🎮", "name": "娱乐"},
-    "shopping":      {"emoji": "👗", "name": "购物"},
-    "medical":       {"emoji": "💊", "name": "医疗美容"},
-    "travel":        {"emoji": "✈️", "name": "旅行"},
-    "kpop":          {"emoji": "🎵", "name": "追星"},
-    "subscription":  {"emoji": "📱", "name": "订阅通讯"},
-    "daily":         {"emoji": "🧴", "name": "日用品"},
-    "other":         {"emoji": "🐱", "name": "其他"}
+    "clothes": {
+      "emoji": "👗",
+      "name": "衣服"
+    },
+    "bag": {
+      "emoji": "👜",
+      "name": "包鞋配饰"
+    },
+    "beauty": {
+      "emoji": "💄",
+      "name": "化妆护肤"
+    },
+    "kpop": {
+      "emoji": "🎵",
+      "name": "追星"
+    },
+    "home": {
+      "emoji": "🏠",
+      "name": "家居"
+    },
+    "digital": {
+      "emoji": "📱",
+      "name": "数码"
+    },
+    "other": {
+      "emoji": "🐱",
+      "name": "其他"
+    }
   },
   "items": []
 }

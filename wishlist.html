@@ -167,7 +167,13 @@ const CURRENCY_SYMBOLS = {
   'EUR': '€', 'GBP': '£', 'HKD': 'HK$', 'TWD': 'NT$'
 };
 
+const RATE_URLS = [
+  'https://open.er-api.com/v6/latest/CNY',
+  'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cny.min.json'
+];
+
 let data = null;
+let rates = null;
 
 function esc(s) {
   return String(s == null ? '' : s)
@@ -187,15 +193,23 @@ function catInfo(k) {
   return (data.categories && data.categories[k]) || { emoji: '🐱', name: k || '其他' };
 }
 
-function hasPrice(i) { return i.priceCNY != null; }
-function sum(arr) { return arr.reduce((s, i) => s + (Number(i.priceCNY) || 0), 0); }
+function cny(it) {
+  if (it.price == null) return it.priceCNY != null ? Number(it.priceCNY) : null;
+  const base = (data.meta && data.meta.baseCurrency) || 'CNY';
+  if (!it.currency || it.currency === base) return Number(it.price);
+  if (rates && rates[it.currency] > 0) return Number(it.price) / rates[it.currency];
+  return it.priceCNY != null ? Number(it.priceCNY) : null;
+}
+
+function hasPrice(i) { return cny(i) != null; }
+function sum(arr) { return arr.reduce((s, i) => s + (cny(i) || 0), 0); }
 
 function priceHTML(it) {
   if (!hasPrice(it)) return '<div class="price" style="color:var(--text-light);font-weight:400;font-size:13px">价格还没查</div>';
   const base = (data.meta && data.meta.baseCurrency) || 'CNY';
   const orig = it.currency && it.currency !== base && it.price != null
     ? `<span class="orig">${CURRENCY_SYMBOLS[it.currency] || ''}${Number(it.price).toLocaleString('en-US')} ${esc(it.currency)}</span>` : '';
-  return `<div class="price">${money(it.priceCNY)}${orig}</div>`;
+  return `<div class="price">${money(cny(it))}${orig}</div>`;
 }
 
 function wishHTML(it) {
@@ -229,7 +243,7 @@ function gotHTML(it) {
           <div class="gdate">${esc(c.name)}${it.boughtDate ? ' · ' + fmtDate(it.boughtDate) + ' 买到' : ''}</div>
         </div>
       </div>
-      ${hasPrice(it) ? `<div class="gprice">${money(it.priceCNY)}</div>` : ''}
+      ${it.priceCNY != null ? `<div class="gprice">${money(it.priceCNY)}</div>` : ''}
     </div>`;
 }
 
@@ -322,8 +336,35 @@ function render() {
   }
 
   document.getElementById('app').innerHTML = html;
-  document.getElementById('lastUpdate').textContent =
-    data.meta && data.meta.lastUpdated ? `最后更新：${data.meta.lastUpdated}` : '';
+  const base = (data.meta && data.meta.baseCurrency) || 'CNY';
+  const used = [...new Set(want.filter(i => i.price != null && i.currency && i.currency !== base).map(i => i.currency))];
+  let rateText = '';
+  if (used.length) {
+    rateText = rates
+      ? '今天的汇率：' + used.filter(c => rates[c] > 0).map(c => `1 ${base} = ${Number(rates[c]).toFixed(2)} ${c}`).join('，')
+      : '今天的汇率还没查到，先用记下时的汇率';
+  }
+  document.getElementById('lastUpdate').innerHTML =
+    (data.meta && data.meta.lastUpdated ? `最后更新：${esc(data.meta.lastUpdated)}` : '') +
+    (rateText ? `<br>${esc(rateText)}` : '');
+}
+
+async function loadRates() {
+  for (const url of RATE_URLS) {
+    try {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(url, { signal: ctl.signal });
+      clearTimeout(timer);
+      const j = await r.json();
+      const raw = j.rates || j.cny;
+      if (!raw) continue;
+      const out = {};
+      Object.keys(raw).forEach(k => { out[k.toUpperCase()] = Number(raw[k]); });
+      if (out.JPY > 0) return out;
+    } catch (e) {}
+  }
+  return null;
 }
 
 function openPic(src) {
@@ -340,9 +381,13 @@ async function load() {
     data = await r.json();
     render();
   } catch (e) {
+    data = null;
     document.getElementById('app').innerHTML =
       '<div class="empty-state"><div class="emoji">😿</div><div class="msg">心愿单加载失败喵...<br>请刷新重试</div></div>';
+    return;
   }
+  rates = await loadRates();
+  if (rates) render();
 }
 
 load();

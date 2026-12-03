@@ -35,6 +35,10 @@
     "other": {
       "emoji": "🐱",
       "name": "其他"
+    },
+    "medical": {
+      "emoji": "💉",
+      "name": "医美"
     }
   },
   "items": [
@@ -92,6 +96,34 @@
       "category": "beauty",
       "note": "",
       "photo": "wish/wish_20261203_004.jpg",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-03",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261203_005",
+      "name": "嘴巴玻尿酸",
+      "price": 1000,
+      "currency": "CNY",
+      "priceCNY": 1000,
+      "category": "medical",
+      "note": "",
+      "photo": "",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-03",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261203_006",
+      "name": "鼻基底玻尿酸",
+      "price": 3000,
+      "currency": "CNY",
+      "priceCNY": 3000,
+      "category": "medical",
+      "note": "",
+      "photo": "",
       "link": "",
       "star": false,
       "addedDate": "2026-12-03",

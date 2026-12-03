@@ -46,6 +46,7 @@
   }
   .summary-card .total-label { font-size: 13px; opacity: 0.9; }
   .summary-card .total-amount { font-size: 36px; font-weight: 700; margin: 4px 0 12px; }
+  .summary-card .total-amount.range { font-size: 28px; margin-top: 8px; }
   .summary-card .stats-row {
     display: flex; justify-content: space-between; gap: 8px;
     font-size: 13px; opacity: 0.95;
@@ -182,6 +183,11 @@ function esc(s) {
 }
 
 function money(n) { return '¥' + Math.round(n).toLocaleString('en-US'); }
+function moneyRange(lo, hi) {
+  return Math.round(hi) > Math.round(lo)
+    ? money(lo) + '～' + Math.round(hi).toLocaleString('en-US')
+    : money(lo);
+}
 
 function fmtDate(s) {
   if (!s) return '';
@@ -193,23 +199,39 @@ function catInfo(k) {
   return (data.categories && data.categories[k]) || { emoji: '🐱', name: k || '其他' };
 }
 
-function cny(it) {
-  if (it.price == null) return it.priceCNY != null ? Number(it.priceCNY) : null;
+function conv(it, price, stored) {
+  if (price == null) return stored != null ? Number(stored) : null;
   const base = (data.meta && data.meta.baseCurrency) || 'CNY';
-  if (!it.currency || it.currency === base) return Number(it.price);
-  if (rates && rates[it.currency] > 0) return Number(it.price) / rates[it.currency];
-  return it.priceCNY != null ? Number(it.priceCNY) : null;
+  if (!it.currency || it.currency === base) return Number(price);
+  if (rates && rates[it.currency] > 0) return Number(price) / rates[it.currency];
+  return stored != null ? Number(stored) : null;
+}
+function cny(it) { return conv(it, it.price, it.priceCNY); }
+function cnyMax(it) {
+  const lo = cny(it);
+  if (lo == null) return null;
+  const hi = conv(it, it.priceMax, it.priceCNYMax);
+  return hi != null && hi > lo ? hi : lo;
 }
 
 function hasPrice(i) { return cny(i) != null; }
 function sum(arr) { return arr.reduce((s, i) => s + (cny(i) || 0), 0); }
+function sumMax(arr) { return arr.reduce((s, i) => s + (cnyMax(i) || 0), 0); }
+function sumText(arr) { return moneyRange(sum(arr), sumMax(arr)); }
+function mid(arr) { return (sum(arr) + sumMax(arr)) / 2; }
 
 function priceHTML(it) {
   if (!hasPrice(it)) return '<div class="price" style="color:var(--text-light);font-weight:400;font-size:13px">价格还没查</div>';
   const base = (data.meta && data.meta.baseCurrency) || 'CNY';
+  const lo = cny(it), hi = cnyMax(it);
+  const origMax = it.priceMax != null && Number(it.priceMax) > Number(it.price)
+    ? '～' + Number(it.priceMax).toLocaleString('en-US') : '';
   const orig = it.currency && it.currency !== base && it.price != null
-    ? `<span class="orig">${CURRENCY_SYMBOLS[it.currency] || ''}${Number(it.price).toLocaleString('en-US')} ${esc(it.currency)}</span>` : '';
-  return `<div class="price">${money(cny(it))}${orig}</div>`;
+    ? `<span class="orig">${CURRENCY_SYMBOLS[it.currency] || ''}${Number(it.price).toLocaleString('en-US')}${origMax} ${esc(it.currency)}</span>` : '';
+  if (Math.round(hi) > Math.round(lo)) {
+    return `<div class="price">约 ${moneyRange(lo, hi)}</div>${orig ? `<div>${orig.replace('class="orig"', 'class="orig" style="margin-left:0"')}</div>` : ''}`;
+  }
+  return `<div class="price">${money(lo)}${orig}</div>`;
 }
 
 function wishHTML(it) {
@@ -252,25 +274,26 @@ function render() {
   const want = items.filter(i => i.status !== 'bought');
   const got = items.filter(i => i.status === 'bought')
     .sort((a, b) => (b.boughtDate || '').localeCompare(a.boughtDate || ''));
-  const total = sum(want);
+  const total = mid(want);
+  const isRange = Math.round(sumMax(want)) > Math.round(sum(want));
   const unpriced = want.filter(i => !hasPrice(i)).length;
 
   const groups = {};
   want.forEach(i => { const k = i.category || 'other'; (groups[k] = groups[k] || []).push(i); });
   const cats = Object.keys(groups).map(k => ({
-    key: k, info: catInfo(k), list: groups[k], total: sum(groups[k])
+    key: k, info: catInfo(k), list: groups[k], total: mid(groups[k])
   })).sort((a, b) => b.total - a.total || b.list.length - a.list.length);
   cats.forEach((c, i) => {
     c.color = CAT_COLORS[i % CAT_COLORS.length];
     c.list.sort((a, b) => (b.star ? 1 : 0) - (a.star ? 1 : 0) || (b.addedDate || '').localeCompare(a.addedDate || ''));
     const up = c.list.filter(i => !hasPrice(i)).length;
-    c.amountText = c.total === 0 && up ? '还没标价' : money(c.total);
+    c.amountText = c.total === 0 && up ? '还没标价' : sumText(c.list);
   });
 
   let html = `
     <div class="summary-card animate-in">
       <div class="total-label">想要的东西一共需要</div>
-      <div class="total-amount">${money(total)}</div>
+      <div class="total-amount${isRange ? ' range' : ''}">${sumText(want)}</div>
       <div class="stats-row">
         <span>🎀 ${want.length} 件</span>
         <span>🗂️ ${cats.length} 个分类</span>
@@ -292,7 +315,7 @@ function render() {
     if (stars.length) {
       html += `
         <div class="card animate-in">
-          <div class="card-title"><span>⭐ 最想要</span><span class="count">${stars.length} 件 · ${money(sum(stars))}</span></div>
+          <div class="card-title"><span>⭐ 最想要</span><span class="count">${stars.length} 件 · ${sumText(stars)}</span></div>
           <div class="grid">${stars.map(wishHTML).join('')}</div>
         </div>`;
     }

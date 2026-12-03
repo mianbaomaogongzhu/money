@@ -67,6 +67,20 @@
       "star": false,
       "addedDate": "2026-12-03",
       "status": "want"
+    },
+    {
+      "id": "wish_20261203_003",
+      "name": "bolo支持金💖",
+      "price": 70000,
+      "currency": "CNY",
+      "priceCNY": 70000,
+      "category": "kpop",
+      "note": "",
+      "photo": "",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-03",
+      "status": "want"
     }
   ]
 }

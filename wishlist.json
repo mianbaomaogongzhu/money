@@ -37,5 +37,21 @@
       "name": "其他"
     }
   },
-  "items": []
+  "items": [
+    {
+      "id": "wish_20261203_001",
+      "name": "YSL 巴比伦穆勒鞋（黑色光面皮，跟高6cm）",
+      "price": 187000,
+      "currency": "JPY",
+      "priceCNY": 7745.54,
+      "exchangeRate": 24.14,
+      "category": "bag",
+      "note": "",
+      "photo": "wish/wish_20261203_001.jpg",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-03",
+      "status": "want"
+    }
+  ]
 }

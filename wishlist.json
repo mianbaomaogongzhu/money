@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "¥",
     "created": "2026-12-03",
-    "lastUpdated": "2026-12-03",
+    "lastUpdated": "2026-12-04",
     "updatedBy": "小苏"
   },
   "categories": {
@@ -127,6 +127,21 @@
       "link": "",
       "star": false,
       "addedDate": "2026-12-03",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261204_001",
+      "name": "MacBook Air 13寸（M5 · 10核GPU · 24GB · 512GB）",
+      "price": 260800,
+      "currency": "JPY",
+      "priceCNY": 10791.9,
+      "exchangeRate": 24.17,
+      "category": "digital",
+      "note": "想要做游戏学建模ps然后用claude",
+      "photo": "",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-04",
       "status": "want"
     }
   ]

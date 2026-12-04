@@ -143,6 +143,22 @@
       "star": false,
       "addedDate": "2026-12-04",
       "status": "want"
+    },
+    {
+      "id": "wish_20261204_002",
+      "name": "水果手机 iPhone 17（国行 · 256GB）",
+      "price": 5500,
+      "priceMax": 6800,
+      "currency": "CNY",
+      "priceCNY": 5500,
+      "priceCNYMax": 6800,
+      "category": "digital",
+      "note": "现在后板漏缝+内存满了+拍演唱会不行 也用了三年了",
+      "photo": "",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-04",
+      "status": "want"
     }
   ]
 }

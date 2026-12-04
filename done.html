@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 面包猫的心愿达成</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fdf6ec;
+    --card: #fffaf0;
+    --accent: #e8a87c;
+    --accent2: #d4a574;
+    --pink: #e8a0a8;
+    --text: #5a4a3a;
+    --text-light: #8a7a6a;
+    --border: #f0e0d0;
+    --green: #7cb87c;
+    --red: #d47c7c;
+    --shadow: 0 2px 12px rgba(180,150,120,0.12);
+  }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .header { text-align: center; padding: 24px 0 16px; }
+  .header h1 { font-size: 24px; font-weight: 700; color: var(--accent2); }
+  .header .subtitle { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+
+  .summary-card {
+    background: linear-gradient(135deg, var(--accent), var(--pink));
+    border-radius: 20px;
+    padding: 24px;
+    color: white;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .summary-card .total-label { font-size: 13px; opacity: 0.9; }
+  .summary-card .total-amount { font-size: 36px; font-weight: 700; margin: 4px 0 12px; }
+  .summary-card .stats-row {
+    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 13px; opacity: 0.95;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 15px; font-weight: 700; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .card-title .count { font-size: 12px; font-weight: 400; color: var(--text-light); white-space: nowrap; }
+
+  .category-bar {
+    display: flex; height: 10px; border-radius: 5px; overflow: hidden;
+    margin-bottom: 12px; background: var(--border);
+  }
+  .category-bar .seg { height: 100%; }
+  .category-list { display: flex; flex-direction: column; gap: 8px; }
+  .category-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-radius: 10px; background: var(--bg); font-size: 14px;
+  }
+  .category-item .left { display: flex; align-items: center; gap: 8px; }
+  .category-item .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .category-item .num { font-size: 12px; color: var(--text-light); }
+  .category-item .amount { font-weight: 700; color: var(--accent2); }
+  .category-item .pct { font-size: 12px; font-weight: 400; color: var(--text-light); margin-left: 6px; }
+
+  .done-list { display: flex; flex-direction: column; gap: 10px; }
+  .done { background: var(--bg); border-radius: 12px; padding: 12px; }
+  .done-top { display: flex; gap: 12px; }
+  .done .pic {
+    width: 84px; height: 84px; border-radius: 10px; object-fit: cover;
+    flex-shrink: 0; background: var(--border); cursor: zoom-in;
+  }
+  .done .nopic {
+    width: 84px; height: 84px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 34px; background: var(--border);
+  }
+  .done .info { min-width: 0; flex: 1; }
+  .done .name { font-size: 14px; font-weight: 500; line-height: 1.4; word-break: break-word; }
+  .done .paid { margin-top: 4px; font-size: 17px; font-weight: 700; color: var(--accent2); }
+  .done .orig { font-size: 11px; font-weight: 400; color: var(--text-light); margin-left: 4px; }
+  .done .meta { margin-top: 4px; font-size: 11px; color: var(--text-light); line-height: 1.6; }
+
+  .compare {
+    margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--card);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 12px; color: var(--text-light);
+  }
+  .compare .diff { font-weight: 700; white-space: nowrap; }
+  .compare .diff.saved { color: var(--green); }
+  .compare .diff.over { color: var(--red); }
+  .compare .diff.even { color: var(--text-light); }
+
+  .progress { margin-top: 10px; }
+  .progress .track { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+  .progress .fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--pink), var(--accent)); }
+  .progress .fill.over { background: var(--red); }
+  .progress .ptext { margin-top: 4px; font-size: 11px; color: var(--text-light); }
+
+  .spends { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .spend {
+    display: flex; justify-content: space-between; gap: 8px;
+    font-size: 12px; color: var(--text-light);
+  }
+  .spend .samt { color: var(--text); white-space: nowrap; }
+
+  .note { margin-top: 8px; font-size: 12px; color: var(--text-light); line-height: 1.5; word-break: break-word; }
+  .badge {
+    display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px;
+    background: var(--pink); color: white; margin-left: 4px; vertical-align: middle;
+  }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text-light); }
+  .empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
+  .empty-state .msg { font-size: 14px; line-height: 1.6; }
+
+  .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-light); line-height: 1.8; }
+  .footer a { color: var(--accent2); text-decoration: none; }
+
+  .loading { text-align: center; padding: 60px; color: var(--text-light); font-size: 16px; }
+
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(60,45,30,0.85);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 10; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 12px; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-in { animation: fadeIn 0.4s ease forwards; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🎉 面包猫的心愿达成</h1>
+  <div class="subtitle">买到的心愿都在这里 · 一件一件实现的喵</div>
+</div>
+
+<div id="app">
+  <div class="loading">🍞 加载中喵...</div>
+</div>
+
+<div class="footer">
+  <a href="wishlist.html">← 回心愿单</a> · <a href="./">记账本</a><br>
+  小苏打 × 可颂喵公主 · 心愿达成<br>
+  <span id="lastUpdate"></span>
+</div>
+
+<div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+
+<script>
+const DATA_URL = './wishlist.json';
+const DAY = 86400000;
+const CAT_COLORS = [
+  '#e8a0a8', '#e8a87c', '#7ca8d4', '#7cb87c',
+  '#b87cb8', '#d4b87c', '#7cd4c8', '#8a8ad4',
+  '#d47c7c', '#c49a6c', '#d47ca8', '#b8937a'
+];
+const CURRENCY_SYMBOLS = {
+  'CNY': '¥', 'JPY': '¥', 'KRW': '₩', 'USD': '$',
+  'EUR': '€', 'GBP': '£', 'HKD': 'HK$', 'TWD': 'NT$'
+};
+
+let data = null;
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function money(n) { return '¥' + Math.round(n).toLocaleString('en-US'); }
+
+function fmtDate(s) {
+  if (!s) return '';
+  const p = s.split('-');
+  return `${parseInt(p[0])}年${parseInt(p[1])}月${parseInt(p[2])}日`;
+}
+
+function dayNum(s) { return Date.parse(s + 'T00:00:00Z') / DAY; }
+
+function catInfo(k) {
+  return (data.categories && data.categories[k]) || { emoji: '🐱', name: k || '其他' };
+}
+
+function baseCur() { return (data.meta && data.meta.baseCurrency) || 'CNY'; }
+
+function spendsOf(it) { return Array.isArray(it.spends) ? it.spends : []; }
+
+// 实际花的钱（人民币）
+function spent(it) {
+  const s = spendsOf(it);
+  if (s.length) return s.reduce((t, x) => t + (Number(x.amountCNY) || 0), 0);
+  return it.paidCNY != null ? Number(it.paidCNY) : 0;
+}
+
+function isDone(it) { return it.status === 'bought'; }
+function inProgress(it) { return !isDone(it) && spendsOf(it).length > 0; }
+
+function lastDate(it) {
+  if (it.boughtDate) return it.boughtDate;
+  const s = spendsOf(it).map(x => x.date || '').sort();
+  return s.length ? s[s.length - 1] : '';
+}
+
+function origText(amount, cur) {
+  if (amount == null || !cur || cur === baseCur()) return '';
+  return `<span class="orig">${CURRENCY_SYMBOLS[cur] || ''}${Number(amount).toLocaleString('en-US')} ${esc(cur)}</span>`;
+}
+
+// 记录价 vs 实付价，都是买那天汇率换算的人民币
+function compareOf(it) {
+  if (!isDone(it) || it.listCNY == null) return null;
+  const paid = spent(it);
+  const lo = Number(it.listCNY);
+  const hi = it.listCNYMax != null && Number(it.listCNYMax) > lo ? Number(it.listCNYMax) : lo;
+  let diff = 0;
+  if (paid < lo) diff = paid - lo;
+  else if (paid > hi) diff = paid - hi;
+  return { lo, hi, paid, diff };
+}
+
+function compareHTML(it) {
+  const c = compareOf(it);
+  if (!c) return '';
+  const listText = Math.round(c.hi) > Math.round(c.lo)
+    ? `约 ${money(c.lo)}～${Math.round(c.hi).toLocaleString('en-US')}` : money(c.lo);
+  let cls = 'even', text = '和记录价一样';
+  if (Math.round(c.diff) < 0) { cls = 'saved'; text = `省了 ${money(-c.diff)}`; }
+  else if (Math.round(c.diff) > 0) { cls = 'over'; text = `多花了 ${money(c.diff)}`; }
+  else if (Math.round(c.hi) > Math.round(c.lo)) { text = '在预估范围内'; }
+  return `
+    <div class="compare">
+      <span>记录价 ${listText} → 实付 ${money(c.paid)}</span>
+      <span class="diff ${cls}">${text}</span>
+    </div>`;
+}
+
+function progressHTML(it) {
+  if (!inProgress(it) || it.priceCNY == null) return '';
+  const budget = Number(it.priceCNYMax != null ? it.priceCNYMax : it.priceCNY);
+  const s = spent(it);
+  const pct = budget > 0 ? Math.min(100, s / budget * 100) : 0;
+  const over = s > budget;
+  return `
+    <div class="progress">
+      <div class="track"><div class="fill${over ? ' over' : ''}" style="width:${pct.toFixed(1)}%"></div></div>
+      <div class="ptext">已花 ${money(s)} / 预算 ${money(budget)}${over ? ` · 超了 ${money(s - budget)}` : ` · 还剩 ${money(budget - s)}`}</div>
+    </div>`;
+}
+
+function spendsHTML(it) {
+  const s = spendsOf(it);
+  if (!s.length) return '';
+  const rows = s.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map(x => `
+    <div class="spend">
+      <span>${x.date ? esc(x.date.slice(5).replace('-', '/')) + ' ' : ''}${esc(x.note || '')}</span>
+      <span class="samt">${money(x.amountCNY || 0)}${origText(x.amount, x.currency)}</span>
+    </div>`).join('');
+  return `<div class="spends">${rows}</div>`;
+}
+
+function itemHTML(it) {
+  const c = catInfo(it.category);
+  const pic = it.photo
+    ? `<img class="pic" src="${esc(it.photo)}" alt="${esc(it.name)}" loading="lazy" onclick="openPic(this.src)">`
+    : `<div class="nopic">${c.emoji}</div>`;
+  const hasSpends = spendsOf(it).length > 0;
+  const metaBits = [];
+  if (isDone(it) && it.boughtDate) metaBits.push(`${fmtDate(it.boughtDate)} 买到`);
+  if (it.boughtAt) metaBits.push(esc(it.boughtAt));
+  if (isDone(it) && it.boughtDate && it.addedDate) {
+    const d = Math.max(0, Math.round(dayNum(it.boughtDate) - dayNum(it.addedDate)));
+    metaBits.push(d === 0 ? '记下当天就买到了' : `从记下到买到等了 ${d} 天`);
+  }
+  return `
+    <div class="done">
+      <div class="done-top">
+        ${pic}
+        <div class="info">
+          <div class="name">${esc(it.name)}${inProgress(it) ? '<span class="badge">进行中</span>' : ''}</div>
+          <div class="paid">${money(spent(it))}${hasSpends ? '' : origText(it.paid, it.paidCurrency)}</div>
+          <div class="meta">${c.emoji} ${esc(c.name)}${metaBits.length ? '<br>' + metaBits.join(' · ') : ''}</div>
+        </div>
+      </div>
+      ${progressHTML(it)}
+      ${compareHTML(it)}
+      ${spendsHTML(it)}
+      ${it.boughtNote ? `<div class="note">💭 ${esc(it.boughtNote)}</div>` : ''}
+    </div>`;
+}
+
+function render() {
+  const items = data.items || [];
+  const done = items.filter(isDone)
+    .sort((a, b) => (b.boughtDate || '').localeCompare(a.boughtDate || ''));
+  const going = items.filter(inProgress)
+    .sort((a, b) => lastDate(b).localeCompare(lastDate(a)));
+  const all = done.concat(going);
+  const total = all.reduce((t, i) => t + spent(i), 0);
+  const want = items.filter(i => !isDone(i)).length;
+
+  const diffs = done.map(compareOf).filter(Boolean);
+  const diffSum = diffs.reduce((t, c) => t + c.diff, 0);
+  let diffText = '';
+  if (diffs.length) {
+    diffText = Math.round(diffSum) < 0 ? `比记录价省了 ${money(-diffSum)}`
+      : Math.round(diffSum) > 0 ? `比记录价多花了 ${money(diffSum)}`
+      : '和记录价一样';
+  }
+
+  let html = `
+    <div class="summary-card animate-in">
+      <div class="total-label">为心愿一共花了</div>
+      <div class="total-amount">${money(total)}</div>
+      <div class="stats-row">
+        <span>🎉 达成 ${done.length} 件</span>
+        ${going.length ? `<span>💫 进行中 ${going.length} 件</span>` : ''}
+        ${diffText ? `<span>⚖️ ${diffText}</span>` : ''}
+      </div>
+    </div>`;
+
+  if (!all.length) {
+    html += `
+      <div class="card animate-in">
+        <div class="empty-state">
+          <div class="emoji">🎀</div>
+          <div class="msg">还没有达成的心愿喵～<br>买到第一件，它就会出现在这里！<br><br>心愿单里还有 ${want} 件在等面包猫</div>
+        </div>
+      </div>`;
+  } else {
+    const groups = {};
+    all.forEach(i => { const k = i.category || 'other'; (groups[k] = groups[k] || []).push(i); });
+    const cats = Object.keys(groups).map(k => ({
+      key: k, info: catInfo(k), list: groups[k], total: groups[k].reduce((t, i) => t + spent(i), 0)
+    })).sort((a, b) => b.total - a.total || b.list.length - a.list.length);
+    cats.forEach((c, i) => { c.color = CAT_COLORS[i % CAT_COLORS.length]; });
+
+    html += `
+      <div class="card animate-in">
+        <div class="card-title"><span>🗂️ 各分类花了多少</span></div>
+        ${total > 0 ? `<div class="category-bar">${cats.map(c =>
+          `<div class="seg" style="width:${(c.total / total * 100).toFixed(2)}%;background:${c.color}"></div>`).join('')}</div>` : ''}
+        <div class="category-list">
+          ${cats.map(c => `
+            <div class="category-item">
+              <span class="left">
+                <span class="dot" style="background:${c.color}"></span>
+                <span>${c.info.emoji} ${esc(c.info.name)}</span>
+                <span class="num">${c.list.length} 件</span>
+              </span>
+              <span class="amount">${money(c.total)}${total > 0 ? `<span class="pct">${(c.total / total * 100).toFixed(0)}%</span>` : ''}</span>
+            </div>`).join('')}
+        </div>
+      </div>`;
+
+    if (going.length) {
+      html += `
+        <div class="card animate-in">
+          <div class="card-title"><span>💫 进行中</span><span class="count">${going.length} 件</span></div>
+          <div class="done-list">${going.map(itemHTML).join('')}</div>
+        </div>`;
+    }
+    if (done.length) {
+      html += `
+        <div class="card animate-in">
+          <div class="card-title"><span>🎉 已达成</span><span class="count">${done.length} 件</span></div>
+          <div class="done-list">${done.map(itemHTML).join('')}</div>
+        </div>`;
+    }
+  }
+
+  document.getElementById('app').innerHTML = html;
+  document.getElementById('lastUpdate').textContent =
+    data.meta && data.meta.lastUpdated ? `最后更新：${data.meta.lastUpdated}` : '';
+}
+
+function openPic(src) {
+  document.getElementById('lightboxImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('lightbox').addEventListener('click', function () {
+  this.classList.remove('open');
+});
+
+async function load() {
+  try {
+    const r = await fetch(DATA_URL + '?t=' + Date.now());
+    data = await r.json();
+    render();
+  } catch (e) {
+    document.getElementById('app').innerHTML =
+      '<div class="empty-state"><div class="emoji">😿</div><div class="msg">加载失败喵...<br>请刷新重试</div></div>';
+  }
+}
+
+load();
+</script>
+</body>
+</html>

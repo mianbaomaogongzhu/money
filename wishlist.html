@@ -117,6 +117,13 @@
   .empty-state .emoji { font-size: 48px; margin-bottom: 12px; }
   .empty-state .msg { font-size: 14px; line-height: 1.6; }
 
+  .done-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 15px; font-weight: 700; color: inherit; text-decoration: none;
+  }
+  .done-link .count { font-size: 12px; font-weight: 400; color: var(--text-light); }
+  .wish .spent { margin-top: 4px; font-size: 12px; color: var(--green); }
+
   .footer { text-align: center; padding: 20px; font-size: 12px; color: var(--text-light); line-height: 1.8; }
   .footer a { color: var(--accent2); text-decoration: none; }
 
@@ -149,7 +156,7 @@
 </div>
 
 <div class="footer">
-  <a href="./">← 回记账本</a><br>
+  <a href="./">← 回记账本</a> · <a href="done.html">🎉 心愿达成</a><br>
   小苏打 × 可颂喵公主 · 心愿单<br>
   <span id="lastUpdate"></span>
 </div>
@@ -245,6 +252,7 @@ function wishHTML(it) {
       <div class="body">
         <div class="name">${it.star ? '⭐ ' : ''}${esc(it.name)}</div>
         ${priceHTML(it)}
+        ${Array.isArray(it.spends) && it.spends.length ? `<div class="spent">已花 ${money(it.spends.reduce((t, x) => t + (Number(x.amountCNY) || 0), 0))}</div>` : ''}
         ${it.note ? `<div class="note">💭 ${esc(it.note)}</div>` : ''}
         <div class="meta">${fmtDate(it.addedDate)} 记下${it.link ? ` · <a href="${esc(it.link)}" target="_blank" rel="noopener">链接</a>` : ''}</div>
       </div>
@@ -350,13 +358,12 @@ function render() {
     });
   }
 
-  if (got.length) {
-    html += `
-      <div class="card animate-in">
-        <div class="card-title"><span>🎉 已经买到的</span><span class="count">${got.length} 件</span></div>
-        <div class="got-list">${got.map(gotHTML).join('')}</div>
-      </div>`;
-  }
+  const going = want.filter(i => Array.isArray(i.spends) && i.spends.length).length;
+  html += `
+    <a class="card animate-in done-link" href="done.html">
+      <span>🎉 心愿达成</span>
+      <span class="count">已达成 ${got.length} 件${going ? ` · 进行中 ${going} 件` : ''} →</span>
+    </a>`;
 
   document.getElementById('app').innerHTML = html;
   const base = (data.meta && data.meta.baseCurrency) || 'CNY';

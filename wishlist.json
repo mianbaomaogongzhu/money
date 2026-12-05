@@ -187,6 +187,21 @@
       "star": false,
       "addedDate": "2026-12-05",
       "status": "want"
+    },
+    {
+      "id": "wish_20261205_003",
+      "name": "ZARA 乐福鞋（黑色，回购）",
+      "price": 7990,
+      "currency": "JPY",
+      "priceCNY": 331.81,
+      "exchangeRate": 24.08,
+      "category": "bag",
+      "note": "之前买的是这个！穿了两年半嘎了",
+      "photo": "wish/wish_20261205_003.jpg",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-05",
+      "status": "want"
     }
   ]
 }

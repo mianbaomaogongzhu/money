@@ -172,6 +172,21 @@
       "star": false,
       "addedDate": "2026-12-05",
       "status": "want"
+    },
+    {
+      "id": "wish_20261205_002",
+      "name": "CAMPER Helena 玛丽珍鞋（黑色）",
+      "price": 27500,
+      "currency": "JPY",
+      "priceCNY": 1142.03,
+      "exchangeRate": 24.08,
+      "category": "bag",
+      "note": "",
+      "photo": "wish/wish_20261205_002.jpg",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-05",
+      "status": "want"
     }
   ]
 }

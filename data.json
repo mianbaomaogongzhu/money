@@ -2995,12 +2995,14 @@
     {
       "id": "txn_20261206_002",
       "date": "2026-12-06",
-      "amount": 40,
-      "currency": "CNY",
-      "convertedAmount": 40,
+      "amount": 800,
+      "currency": "JPY",
+      "convertedAmount": 33.81,
       "category": "entertainment",
       "note": "\u8336\u9053\u8cc7\u6599\u9928 \u5448\u8336\uff08\u62b9\u8336\uff0b\u693f\u9992\u5934\uff09",
-      "month": "2026-12"
+      "month": "2026-12",
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY"
     }
   ],
   "monthlyBudget": null,
@@ -3012,7 +3014,7 @@
   },
   "stats": {
     "totalEntries": 251,
-    "totalSpentCNY": 47342.59,
+    "totalSpentCNY": 47336.4,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-06"
   }

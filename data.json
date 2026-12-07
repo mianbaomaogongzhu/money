@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-06",
+    "lastUpdated": "2026-12-07",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3025,6 +3025,30 @@
       "category": "subscription",
       "note": "API\u5145\u503c",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261207_001",
+      "date": "2026-12-07",
+      "amount": 5600,
+      "currency": "JPY",
+      "convertedAmount": 236.69,
+      "category": "transport",
+      "note": "\u5df4\u58eb\u7968\uff08\u53bb\u91dc\u5c71\uff09",
+      "month": "2026-12",
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY"
+    },
+    {
+      "id": "txn_20261207_002",
+      "date": "2026-12-07",
+      "amount": 164194,
+      "currency": "JPY",
+      "convertedAmount": 6939.73,
+      "category": "housing",
+      "note": "\u623f\u79df\uff0812\u6708\uff09",
+      "month": "2026-12",
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY"
     }
   ],
   "monthlyBudget": null,
@@ -3035,9 +3059,9 @@
     }
   },
   "stats": {
-    "totalEntries": 253,
-    "totalSpentCNY": 47534.41,
+    "totalEntries": 255,
+    "totalSpentCNY": 54710.83,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-06"
+    "lastEntry": "2026-12-07"
   }
 }

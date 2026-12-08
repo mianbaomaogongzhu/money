@@ -3123,6 +3123,16 @@
       "category": "daily",
       "note": "\u65e9\u9910\u3001\u725b\u5976\u3001\u7237\u7237\u7684\u8033\u673a",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261208_006",
+      "date": "2026-12-08",
+      "amount": 288,
+      "currency": "CNY",
+      "convertedAmount": 288,
+      "category": "travel",
+      "note": "\u6d77\u4e91\u53f0\u5929\u7a7a\u80f6\u56ca\u8f66\u7968",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3133,8 +3143,8 @@
     }
   },
   "stats": {
-    "totalEntries": 262,
-    "totalSpentCNY": 56252.26,
+    "totalEntries": 263,
+    "totalSpentCNY": 56540.26,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-08"
   }

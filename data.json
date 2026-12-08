@@ -3081,6 +3081,18 @@
       "month": "2026-12",
       "exchangeRate": 23.66,
       "rateNote": "1 CNY = 23.66 JPY"
+    },
+    {
+      "id": "txn_20261208_002",
+      "date": "2026-12-08",
+      "amount": 6335,
+      "currency": "JPY",
+      "convertedAmount": 267.75,
+      "category": "travel",
+      "note": "\u91dc\u5c71\u53d6\u73b0\uff08\u97e9\u5143\u73b0\u91d1\uff0c\u542b\u624b\u7eed\u8d39\uff09",
+      "month": "2026-12",
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY"
     }
   ],
   "monthlyBudget": null,
@@ -3091,8 +3103,8 @@
     }
   },
   "stats": {
-    "totalEntries": 258,
-    "totalSpentCNY": 55079.51,
+    "totalEntries": 259,
+    "totalSpentCNY": 55347.26,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-08"
   }

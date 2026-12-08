@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-07",
+    "lastUpdated": "2026-12-08",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3069,6 +3069,18 @@
       "category": "subscription",
       "note": "API\u5145\u503c\uff08\u900115\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261208_001",
+      "date": "2026-12-08",
+      "amount": 3991,
+      "currency": "JPY",
+      "convertedAmount": 168.68,
+      "category": "food",
+      "note": "\u91dc\u5c71\u5348\u996d\uff08\u548c\u7237\u7237\uff09",
+      "month": "2026-12",
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY"
     }
   ],
   "monthlyBudget": null,
@@ -3079,9 +3091,9 @@
     }
   },
   "stats": {
-    "totalEntries": 257,
-    "totalSpentCNY": 54910.83,
+    "totalEntries": 258,
+    "totalSpentCNY": 55079.51,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-07"
+    "lastEntry": "2026-12-08"
   }
 }

@@ -3155,6 +3155,16 @@
       "category": "shopping",
       "note": "\u91dc\u5c71Olive Young \u4fee\u5bb9",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261209_003",
+      "date": "2026-12-09",
+      "amount": 184.26,
+      "currency": "CNY",
+      "convertedAmount": 184.26,
+      "category": "food",
+      "note": "\u91dc\u5c71\u5348\u996d\uff1a\u65b0\u4e16\u754c\u8336\u9910\u5385\uff08\u548c\u7237\u7237\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3165,8 +3175,8 @@
     }
   },
   "stats": {
-    "totalEntries": 265,
-    "totalSpentCNY": 56746.94,
+    "totalEntries": 266,
+    "totalSpentCNY": 56931.2,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-09"
   }

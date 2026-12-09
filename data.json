@@ -3165,6 +3165,26 @@
       "category": "food",
       "note": "\u91dc\u5c71\u5348\u996d\uff1a\u65b0\u4e16\u754c\u8336\u9910\u5385\uff08\u548c\u7237\u7237\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261209_004",
+      "date": "2026-12-09",
+      "amount": 17,
+      "currency": "CNY",
+      "convertedAmount": 17,
+      "category": "transport",
+      "note": "\u91dc\u5c71\uff1a\u7ed9\u7237\u7237\u4e70\u8f66\u7968",
+      "month": "2026-12"
+    },
+    {
+      "id": "txn_20261209_005",
+      "date": "2026-12-09",
+      "amount": 61.2,
+      "currency": "CNY",
+      "convertedAmount": 61.2,
+      "category": "food",
+      "note": "\u91dc\u5c71\u4fbf\u5229\u5e97\u996e\u6599",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3175,8 +3195,8 @@
     }
   },
   "stats": {
-    "totalEntries": 266,
-    "totalSpentCNY": 56931.2,
+    "totalEntries": 268,
+    "totalSpentCNY": 57009.4,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-09"
   }

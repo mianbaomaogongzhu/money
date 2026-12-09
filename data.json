@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-09",
+    "lastUpdated": "2026-12-10",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3239,6 +3239,18 @@
       "category": "shopping",
       "note": "\u91dc\u5c71Olive Young\uff1a\u892a\u9ed1\u7d20\u3001\u7ef4\u751f\u7d20\u3001\u7cbe\u534e\u3001\u9762\u819c\u3001\u75d8\u75d8\u8d34\uff08\u9000\u7a0e\u540e154,060\u97e9\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261210_001",
+      "date": "2026-12-10",
+      "amount": 2181,
+      "currency": "JPY",
+      "convertedAmount": 92.18,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "daily",
+      "note": "meilipan \u6d17\u53d1\u6c34 200ml",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3249,9 +3261,9 @@
     }
   },
   "stats": {
-    "totalEntries": 273,
-    "totalSpentCNY": 58100.55,
+    "totalEntries": 274,
+    "totalSpentCNY": 58192.73,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-09"
+    "lastEntry": "2026-12-10"
   }
 }

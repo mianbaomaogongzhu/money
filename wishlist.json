@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "¥",
     "created": "2026-12-03",
-    "lastUpdated": "2026-12-05",
+    "lastUpdated": "2026-12-09",
     "updatedBy": "小苏"
   },
   "categories": {
@@ -39,6 +39,10 @@
     "medical": {
       "emoji": "💉",
       "name": "医美"
+    },
+    "health": {
+      "emoji": "💊",
+      "name": "保健"
     }
   },
   "items": [
@@ -201,6 +205,23 @@
       "link": "",
       "star": false,
       "addedDate": "2026-12-05",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261209_001",
+      "name": "Orthomol Vital F 女性复合维生素（30日分）",
+      "price": 92350,
+      "priceMax": 103689,
+      "currency": "KRW",
+      "priceCNY": 467.57,
+      "priceCNYMax": 524.98,
+      "exchangeRate": 197.51,
+      "category": "health",
+      "note": "",
+      "photo": "wish/wish_20261209_001.jpg",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-09",
       "status": "want"
     }
   ]

@@ -3251,6 +3251,16 @@
       "category": "daily",
       "note": "Milbon \u6d17\u53d1\u6c34 200ml",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261210_002",
+      "date": "2026-12-10",
+      "amount": 232.88,
+      "currency": "CNY",
+      "convertedAmount": 232.88,
+      "category": "transport",
+      "note": "\u673a\u573a\u56de\u7a0b\u8f66\u7968\u00d72\uff08116.44\u00d72\uff0c\u548c\u7237\u7237\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3261,8 +3271,8 @@
     }
   },
   "stats": {
-    "totalEntries": 274,
-    "totalSpentCNY": 58192.73,
+    "totalEntries": 275,
+    "totalSpentCNY": 58425.61,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-10"
   }

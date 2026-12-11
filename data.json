@@ -3307,6 +3307,30 @@
       "category": "subscription",
       "note": "API\u5145\u503c\uff08\u718a\u4e8c\u53f7\uff0c800\u65e5\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261211_003",
+      "date": "2026-12-11",
+      "amount": 890,
+      "currency": "JPY",
+      "convertedAmount": 37.62,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "food",
+      "note": "\u9ea6\u5f53\u52b3\u4e4c\u4e38\u4e94\u6761\u5e97",
+      "month": "2026-12"
+    },
+    {
+      "id": "txn_20261211_004",
+      "date": "2026-12-11",
+      "amount": 1097,
+      "currency": "JPY",
+      "convertedAmount": 46.37,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "daily",
+      "note": "Cocokara Fine\uff1a\u536b\u751f\u5dfe",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3317,8 +3341,8 @@
     }
   },
   "stats": {
-    "totalEntries": 279,
-    "totalSpentCNY": 58683.86,
+    "totalEntries": 281,
+    "totalSpentCNY": 58767.85,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-11"
   }

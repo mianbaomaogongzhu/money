@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-11",
+    "lastUpdated": "2026-12-12",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3331,6 +3331,18 @@
       "category": "daily",
       "note": "Cocokara Fine\uff1a\u536b\u751f\u5dfe",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261212_001",
+      "date": "2026-12-12",
+      "amount": 1600,
+      "currency": "JPY",
+      "convertedAmount": 67.62,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "subscription",
+      "note": "API\u5145\u503c\uff08\u718a\u4e8c\u53f7\uff0c1600\u65e5\u5143\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3341,9 +3353,9 @@
     }
   },
   "stats": {
-    "totalEntries": 281,
-    "totalSpentCNY": 58767.85,
+    "totalEntries": 282,
+    "totalSpentCNY": 58835.47,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-11"
+    "lastEntry": "2026-12-12"
   }
 }

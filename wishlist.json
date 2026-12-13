@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "¥",
     "created": "2026-12-03",
-    "lastUpdated": "2026-12-09",
+    "lastUpdated": "2026-12-13",
     "updatedBy": "小苏"
   },
   "categories": {
@@ -222,6 +222,21 @@
       "link": "",
       "star": false,
       "addedDate": "2026-12-09",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261213_001",
+      "name": "UGG Disquette Chalet 毛毛拖鞋（Reef Blue）",
+      "price": 22000,
+      "currency": "JPY",
+      "priceCNY": 912.86,
+      "exchangeRate": 24.1,
+      "category": "bag",
+      "note": "",
+      "photo": "wish/wish_20261213_001.jpg",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-13",
       "status": "want"
     }
   ]

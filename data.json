@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-13",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3375,6 +3375,16 @@
       "category": "entertainment",
       "note": "\u76f4\u64ad\u6253\u8d4f\u5145\u503c",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261213_001",
+      "date": "2026-12-13",
+      "amount": 100,
+      "currency": "CNY",
+      "convertedAmount": 100,
+      "category": "subscription",
+      "note": "API\u5145\u503c\uff08\u718a\u4e00\u53f7\uff0c100\u5143\uff0c\u900115\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3385,9 +3395,9 @@
     }
   },
   "stats": {
-    "totalEntries": 285,
-    "totalSpentCNY": 59033.92,
+    "totalEntries": 286,
+    "totalSpentCNY": 59133.92,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-12"
+    "lastEntry": "2026-12-13"
   }
 }

@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-14",
+    "lastUpdated": "2026-12-15",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3407,6 +3407,16 @@
       "category": "shopping",
       "note": "\u9762\u5305\u7ce0\u8dd1\u817f\u65f6\u5fcd\u4e0d\u4f4f\u4e70\u7684\u4e00\u5768\u725b\u7caa",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261215_001",
+      "date": "2026-12-15",
+      "amount": 261,
+      "currency": "CNY",
+      "convertedAmount": 261,
+      "category": "medical",
+      "note": "\u7f8e\u7532\uff08\u9752\u7389\u8272+\u767d\u857e\u4e1d+\u7acb\u4f53\u5c0f\u84dd\u82b1\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3417,9 +3427,9 @@
     }
   },
   "stats": {
-    "totalEntries": 288,
-    "totalSpentCNY": 59739.58,
+    "totalEntries": 289,
+    "totalSpentCNY": 60000.58,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-14"
+    "lastEntry": "2026-12-15"
   }
 }

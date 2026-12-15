@@ -3417,6 +3417,18 @@
       "category": "medical",
       "note": "\u7f8e\u7532\uff08\u96fe\u84dd\u8272+\u767d\u857e\u4e1d+\u7acb\u4f53\u5c0f\u767d\u82b1\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261215_002",
+      "date": "2026-12-15",
+      "amount": 2200,
+      "currency": "JPY",
+      "convertedAmount": 92.98,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "transport",
+      "note": "\u6253\u8f66\u56de\u5bb6\uff08\u7f8e\u7532\u540e\uff0c\u591c\u8def\u592a\u9ed1\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3427,8 +3439,8 @@
     }
   },
   "stats": {
-    "totalEntries": 289,
-    "totalSpentCNY": 60000.58,
+    "totalEntries": 290,
+    "totalSpentCNY": 60093.56,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-15"
   }

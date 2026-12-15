@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "¥",
     "created": "2026-12-03",
-    "lastUpdated": "2026-12-13",
+    "lastUpdated": "2026-12-15",
     "updatedBy": "小苏"
   },
   "categories": {
@@ -235,6 +235,21 @@
       "link": "",
       "star": false,
       "addedDate": "2026-12-13",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261215_001",
+      "name": "BOBBI BROWN クラッシュド オイル インフューズド グロス（03 ニューロマンティック · 6mL）",
+      "price": 5500,
+      "currency": "JPY",
+      "priceCNY": 227.79,
+      "exchangeRate": 24.15,
+      "category": "beauty",
+      "note": "",
+      "photo": "wish/wish_20261215_001.jpg",
+      "link": "https://www.bobbibrown.jp/",
+      "star": false,
+      "addedDate": "2026-12-15",
       "status": "want"
     }
   ]

@@ -3461,6 +3461,18 @@
       "category": "food",
       "note": "\u96f6\u98df\uff1a\u8349\u8393\u86cb\u7cd5\u3001\u8461\u8404\u6c34\u3001\u7ae0\u9c7c",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261216_003",
+      "date": "2026-12-16",
+      "amount": 1400,
+      "currency": "JPY",
+      "convertedAmount": 59.17,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "food",
+      "note": "\u26a0\ufe0f\u7279\u522b\u8bb0\u5f55\uff1a\u82b11400\u65e5\u5143\u4e70\u4e86\ud83d\udca9\u5403",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3471,8 +3483,8 @@
     }
   },
   "stats": {
-    "totalEntries": 293,
-    "totalSpentCNY": 60213.19,
+    "totalEntries": 294,
+    "totalSpentCNY": 60272.36,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-16"
   }

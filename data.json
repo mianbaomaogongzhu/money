@@ -3515,6 +3515,16 @@
       "category": "daily",
       "note": "\u8fde\u88e4\u889c\uff08\u4eac\u90fd\u7ad9\uff0c\u6807\u4ef71210\u65e5\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261217_005",
+      "date": "2026-12-17",
+      "amount": 214.85,
+      "currency": "CNY",
+      "convertedAmount": 214.85,
+      "category": "daily",
+      "note": "\u6b27\u8212\u4e39\u4e73\u6728\u679c\u62a4\u624b\u971c 25% 150mL\uff08\u4eac\u90fd\u4f0a\u52bf\u4e39\uff0c\u6807\u4ef75170\u65e5\u5143\uff0c\u5fc3\u613f\u5355\u8fbe\u6210\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3525,8 +3535,8 @@
     }
   },
   "stats": {
-    "totalEntries": 298,
-    "totalSpentCNY": 60596.19,
+    "totalEntries": 299,
+    "totalSpentCNY": 60811.04,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-17"
   }

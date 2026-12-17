@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "¥",
     "created": "2026-12-03",
-    "lastUpdated": "2026-12-15",
+    "lastUpdated": "2026-12-17",
     "updatedBy": "小苏"
   },
   "categories": {
@@ -164,10 +164,10 @@
     },
     {
       "id": "wish_20261205_001",
-      "name": "欧舒丹 乳木果护手霜 カリテコンフォート シア ハンドクリーム（150mL）",
-      "price": 4400,
+      "name": "欧舒丹 乳木果护手霜 カリテコンフォート シア ハンドバーム 25%（150mL）",
+      "price": 5170,
       "currency": "JPY",
-      "priceCNY": 182.65,
+      "priceCNY": 214.85,
       "exchangeRate": 24.09,
       "category": "beauty",
       "note": "",
@@ -175,7 +175,8 @@
       "link": "",
       "star": false,
       "addedDate": "2026-12-05",
-      "status": "want"
+      "status": "bought",
+      "boughtDate": "2026-12-17"
     },
     {
       "id": "wish_20261205_002",

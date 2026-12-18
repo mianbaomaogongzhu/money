@@ -3545,6 +3545,18 @@
       "category": "daily",
       "note": "\u65e0\u5370\u826f\u54c1\uff08\u4e09\u6761BAL\uff09\uff1a\u5e8a\u7b20SD\u3001\u6795\u5957\u7b49\uff08\u6807\u4ef76767\u65e5\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261218_003",
+      "date": "2026-12-18",
+      "amount": 2299,
+      "currency": "JPY",
+      "convertedAmount": 97.17,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "shopping",
+      "note": "\u7279\u522b\u53ef\u7231\u7684\u6bdb\u8863\uff08\u7ebf\u4e0b\u6253\u6298\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3555,8 +3567,8 @@
     }
   },
   "stats": {
-    "totalEntries": 301,
-    "totalSpentCNY": 61143.64,
+    "totalEntries": 302,
+    "totalSpentCNY": 61240.81,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-18"
   }

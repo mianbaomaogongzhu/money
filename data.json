@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3525,6 +3525,16 @@
       "category": "daily",
       "note": "\u6b27\u8212\u4e39\u4e73\u6728\u679c\u62a4\u624b\u971c 25% 150mL\uff08\u4eac\u90fd\u4f0a\u52bf\u4e39\uff0c\u6807\u4ef75170\u65e5\u5143\uff0c\u5fc3\u613f\u5355\u8fbe\u6210\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261218_001",
+      "date": "2026-12-18",
+      "amount": 50.09,
+      "currency": "CNY",
+      "convertedAmount": 50.09,
+      "category": "food",
+      "note": "\u5348\u996d\uff1a\u6742\u8c37\u7c73\u5b9a\u98df\uff08\u6807\u4ef71200\u65e5\u5143\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3535,9 +3545,9 @@
     }
   },
   "stats": {
-    "totalEntries": 299,
-    "totalSpentCNY": 60811.04,
+    "totalEntries": 300,
+    "totalSpentCNY": 60861.13,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-17"
+    "lastEntry": "2026-12-18"
   }
 }

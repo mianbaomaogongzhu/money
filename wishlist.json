@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "¥",
     "created": "2026-12-03",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-19",
     "updatedBy": "小苏"
   },
   "categories": {
@@ -251,6 +251,20 @@
       "link": "https://www.bobbibrown.jp/",
       "star": false,
       "addedDate": "2026-12-15",
+      "status": "want"
+    },
+    {
+      "id": "wish_20261219_001",
+      "name": "上海的美丽上衣（暑假回去时看见的那件）",
+      "price": 10000,
+      "currency": "CNY",
+      "priceCNY": 10000,
+      "category": "clothes",
+      "note": "说好如果这次回上海它还在我就买它的",
+      "photo": "",
+      "link": "",
+      "star": false,
+      "addedDate": "2026-12-19",
       "status": "want"
     }
   ]

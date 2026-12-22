@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3579,6 +3579,18 @@
       "category": "other",
       "note": "\u5728\u7559\u671f\u95f4\u66f4\u65b0\u624b\u7eed\u8d39\uff08\u53ce\u5165\u5370\u7d19\uff0c\u4eac\u90fd\u51fa\u5f35\u6240\u9886\u65b0\u5728\u7559\u5361\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261222_001",
+      "date": "2026-12-22",
+      "amount": 1000,
+      "currency": "JPY",
+      "convertedAmount": 42.27,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "transport",
+      "note": "\u516c\u4ea4\u5361\u5145\u503c",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3589,9 +3601,9 @@
     }
   },
   "stats": {
-    "totalEntries": 304,
-    "totalSpentCNY": 64269.55,
+    "totalEntries": 305,
+    "totalSpentCNY": 64311.82,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-21"
+    "lastEntry": "2026-12-22"
   }
 }

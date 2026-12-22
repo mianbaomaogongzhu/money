@@ -3623,6 +3623,16 @@
       "category": "food",
       "note": "\u4e70\u6c34",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261222_003",
+      "date": "2026-12-22",
+      "amount": 275.16,
+      "currency": "CNY",
+      "convertedAmount": 275.16,
+      "category": "food",
+      "note": "\u5927\u962a\u962a\u6025\u7261\u86ce\u5348\u9910\uff1a\u5957\u9910+\u5976\u6cb9\u767d\u5b50+\u5c0f\u9152+\u52a0\u70b93\u53ea\u5927\u751f\u7261\u86ce\uff086612\u65e5\u5143\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3633,8 +3643,8 @@
     }
   },
   "stats": {
-    "totalEntries": 308,
-    "totalSpentCNY": 64561.43,
+    "totalEntries": 309,
+    "totalSpentCNY": 64836.59,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-22"
   }

@@ -3669,6 +3669,16 @@
       "category": "food",
       "note": "DEAN & DELUCA \u5723\u8bde\u665a\u9910\uff1a\u725b\u6392+\u706b\u817f\u829d\u58eb+\u4e09\u676f\u7ea2\u9152\u559d\u6bd4\u6bd4",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261222_007",
+      "date": "2026-12-22",
+      "amount": 17.9,
+      "currency": "CNY",
+      "convertedAmount": 17.9,
+      "category": "daily",
+      "note": "\u5927\u962a\u501f\u5145\u7535\u5b9d",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3679,8 +3689,8 @@
     }
   },
   "stats": {
-    "totalEntries": 312,
-    "totalSpentCNY": 65189.63,
+    "totalEntries": 313,
+    "totalSpentCNY": 65207.53,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-22"
   }

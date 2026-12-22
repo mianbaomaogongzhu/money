@@ -3581,6 +3581,28 @@
       "month": "2026-12"
     },
     {
+      "id": "txn_20261221_002",
+      "date": "2026-12-21",
+      "amount": 108.21,
+      "currency": "CNY",
+      "convertedAmount": 108.21,
+      "category": "transport",
+      "note": "\u6253\u8f66\u53bb\u5165\u7ba1\u5c40\uff08GO\uff09",
+      "month": "2026-12"
+    },
+    {
+      "id": "txn_20261221_003",
+      "date": "2026-12-21",
+      "amount": 3180,
+      "currency": "JPY",
+      "convertedAmount": 134.4,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "transport",
+      "note": "\u6253\u8f66\u4ece\u5165\u7ba1\u5c40\u56de\u6765",
+      "month": "2026-12"
+    },
+    {
       "id": "txn_20261222_001",
       "date": "2026-12-22",
       "amount": 1000,
@@ -3601,8 +3623,8 @@
     }
   },
   "stats": {
-    "totalEntries": 305,
-    "totalSpentCNY": 64311.82,
+    "totalEntries": 307,
+    "totalSpentCNY": 64554.43,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-22"
   }

@@ -3657,6 +3657,18 @@
       "category": "food",
       "note": "\u56de\u5bb6\u8def\u4e0a\u4e70\u7684\u5976\u6cb9\u9ebb\u85af\u86cb\u7cd5",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261222_006",
+      "date": "2026-12-22",
+      "amount": 7360,
+      "currency": "JPY",
+      "convertedAmount": 311.07,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "food",
+      "note": "DEAN & DELUCA \u5723\u8bde\u665a\u9910\uff1a\u725b\u6392+\u706b\u817f\u829d\u58eb+\u4e09\u676f\u7ea2\u9152\u559d\u6bd4\u6bd4",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3667,8 +3679,8 @@
     }
   },
   "stats": {
-    "totalEntries": 311,
-    "totalSpentCNY": 64878.56,
+    "totalEntries": 312,
+    "totalSpentCNY": 65189.63,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-22"
   }

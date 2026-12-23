@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3679,6 +3679,16 @@
       "category": "daily",
       "note": "\u5927\u962a\u501f\u5145\u7535\u5b9d",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261223_001",
+      "date": "2026-12-23",
+      "amount": 190,
+      "currency": "CNY",
+      "convertedAmount": 190,
+      "category": "subscription",
+      "note": "\u624b\u673a\u8d39",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3689,9 +3699,9 @@
     }
   },
   "stats": {
-    "totalEntries": 313,
-    "totalSpentCNY": 65207.53,
+    "totalEntries": 314,
+    "totalSpentCNY": 65397.53,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-22"
+    "lastEntry": "2026-12-23"
   }
 }

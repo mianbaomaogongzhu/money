@@ -3769,6 +3769,18 @@
       "category": "shopping",
       "note": "USJ\u624b\u5957",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261225_006",
+      "date": "2026-12-25",
+      "amount": 1150,
+      "currency": "JPY",
+      "convertedAmount": 48.61,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "food",
+      "note": "USJ\u5c0f\u5403\u8f66\uff1a\u4e2d\u534e\u98ce\u89d2\u716e\u70ed\u72d7850+\u53ef\u4e50300",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3779,8 +3791,8 @@
     }
   },
   "stats": {
-    "totalEntries": 321,
-    "totalSpentCNY": 66150.23,
+    "totalEntries": 322,
+    "totalSpentCNY": 66198.84,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-25"
   }

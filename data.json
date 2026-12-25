@@ -3723,6 +3723,16 @@
       "category": "housing",
       "note": "\u7535\u8d39",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261225_003",
+      "date": "2026-12-25",
+      "amount": 53.85,
+      "currency": "CNY",
+      "convertedAmount": 53.85,
+      "category": "food",
+      "note": "USJ\u4e0b\u5348\u8336\uff08\u30eb\u30a4\u30baN.Y.\u30d4\u30b6\u30d1\u30fc\u30e9\u30fc\uff0c1300\u65e5\u5143\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3733,8 +3743,8 @@
     }
   },
   "stats": {
-    "totalEntries": 317,
-    "totalSpentCNY": 65701.24,
+    "totalEntries": 318,
+    "totalSpentCNY": 65755.09,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-25"
   }

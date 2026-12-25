@@ -3733,6 +3733,30 @@
       "category": "food",
       "note": "USJ\u4e0b\u5348\u8336\uff08\u30eb\u30a4\u30baN.Y.\u30d4\u30b6\u30d1\u30fc\u30e9\u30fc\uff0c1300\u65e5\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261225_004",
+      "date": "2026-12-25",
+      "amount": 5800,
+      "currency": "JPY",
+      "convertedAmount": 245.14,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "food",
+      "note": "USJ\u4e09\u672c\u306e\u7b92\u5348\u996d\uff08\u548c\u7237\u7237\uff09",
+      "month": "2026-12"
+    },
+    {
+      "id": "txn_20261225_005",
+      "date": "2026-12-25",
+      "amount": 3400,
+      "currency": "JPY",
+      "convertedAmount": 143.7,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "shopping",
+      "note": "USJ\u624b\u5957",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3743,8 +3767,8 @@
     }
   },
   "stats": {
-    "totalEntries": 318,
-    "totalSpentCNY": 65755.09,
+    "totalEntries": 320,
+    "totalSpentCNY": 66143.93,
     "firstEntry": "2026-06-20",
     "lastEntry": "2026-12-25"
   }

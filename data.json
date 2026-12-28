@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-28",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3803,6 +3803,18 @@
       "category": "shopping",
       "note": "\u7ed9\u670b\u53cb\u4e70\u7684\u793c\u7269\uff08\u30e6\u30cb\u30d0\u30fc\u30b5\u30eb\u30b9\u30bf\u30b8\u30aa\u30b9\u30c8\u30a2\uff0c5300\u65e5\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261228_001",
+      "date": "2026-12-28",
+      "amount": 20000,
+      "currency": "JPY",
+      "convertedAmount": 845.31,
+      "exchangeRate": 23.66,
+      "rateNote": "1 CNY = 23.66 JPY",
+      "category": "subscription",
+      "note": "Claude\u8ba2\u9605\uff08iPhone app\u5185\u8ba2\uff0c\u6bd4\u7f51\u9875\u8d352000\u65e5\u5143\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3813,9 +3825,9 @@
     }
   },
   "stats": {
-    "totalEntries": 324,
-    "totalSpentCNY": 66460.65,
+    "totalEntries": 325,
+    "totalSpentCNY": 67305.96,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-25"
+    "lastEntry": "2026-12-28"
   }
 }

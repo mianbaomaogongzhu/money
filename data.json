@@ -3803,6 +3803,16 @@
       "category": "shopping",
       "note": "\u7ed9\u670b\u53cb\u4e70\u7684\u793c\u7269\uff08\u30e6\u30cb\u30d0\u30fc\u30b5\u30eb\u30b9\u30bf\u30b8\u30aa\u30b9\u30c8\u30a2\uff0c5300\u65e5\u5143\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261227_001",
+      "date": "2026-12-27",
+      "amount": 1500,
+      "currency": "CNY",
+      "convertedAmount": 1500,
+      "category": "entertainment",
+      "note": "\u8001\u516c\u6a21\u62df\u5668\uff0812/26\uff5e27\uff0c\u73a9\u4e8624\u5c0f\u65f6\uff09",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3813,9 +3823,9 @@
     }
   },
   "stats": {
-    "totalEntries": 324,
-    "totalSpentCNY": 66460.65,
+    "totalEntries": 325,
+    "totalSpentCNY": 67960.65,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-25"
+    "lastEntry": "2026-12-27"
   }
 }

@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-30",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3813,6 +3813,18 @@
       "category": "entertainment",
       "note": "\u8001\u516c\u6a21\u62df\u5668\uff0812/26\uff5e27\uff0c\u73a9\u4e8624\u5c0f\u65f6\uff09",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20261230_001",
+      "date": "2026-12-30",
+      "amount": 1800,
+      "currency": "JPY",
+      "convertedAmount": 73.83,
+      "exchangeRate": 24.38,
+      "rateNote": "1 CNY = 24.38 JPY",
+      "category": "subscription",
+      "note": "Notion Plus",
+      "month": "2026-12"
     }
   ],
   "monthlyBudget": null,
@@ -3823,9 +3835,9 @@
     }
   },
   "stats": {
-    "totalEntries": 325,
-    "totalSpentCNY": 67960.65,
+    "totalEntries": 326,
+    "totalSpentCNY": 68034.48,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-27"
+    "lastEntry": "2026-12-30"
   }
 }

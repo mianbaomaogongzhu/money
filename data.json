@@ -4,7 +4,7 @@
     "baseCurrency": "CNY",
     "currencySymbol": "\u00a5",
     "created": "2026-06-20",
-    "lastUpdated": "2026-12-30",
+    "lastUpdated": "2027-01-01",
     "updatedBy": "\u5c0f\u82cf"
   },
   "categories": {
@@ -3825,6 +3825,16 @@
       "category": "subscription",
       "note": "Notion Plus",
       "month": "2026-12"
+    },
+    {
+      "id": "txn_20270101_001",
+      "date": "2027-01-01",
+      "amount": 59.61,
+      "currency": "CNY",
+      "convertedAmount": 59.61,
+      "category": "food",
+      "note": "\u661f\u5df4\u514b\uff08\u5143\u65e6\u548c\u7237\u7237\u51fa\u95e8\u8d70\u8d70\uff09",
+      "month": "2027-01"
     }
   ],
   "monthlyBudget": null,
@@ -3835,9 +3845,9 @@
     }
   },
   "stats": {
-    "totalEntries": 326,
-    "totalSpentCNY": 68034.48,
+    "totalEntries": 327,
+    "totalSpentCNY": 68094.09,
     "firstEntry": "2026-06-20",
-    "lastEntry": "2026-12-30"
+    "lastEntry": "2027-01-01"
   }
 }

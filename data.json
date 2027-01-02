@@ -3855,6 +3855,16 @@
       "category": "entertainment",
       "note": "\u6296\u97f3\u76f4\u64ad\u6253\u8d4f",
       "month": "2027-01"
+    },
+    {
+      "id": "txn_20270102_002",
+      "date": "2027-01-02",
+      "amount": 30,
+      "currency": "CNY",
+      "convertedAmount": 30,
+      "category": "food",
+      "note": "\u996e\u6599\uff08\u661f\u5df4\u514b TORORI \u8349\u8393\u9999\u67e0\u6aac\u7b49\uff09",
+      "month": "2027-01"
     }
   ],
   "monthlyBudget": null,
@@ -3865,8 +3875,8 @@
     }
   },
   "stats": {
-    "totalEntries": 329,
-    "totalSpentCNY": 69377.09,
+    "totalEntries": 330,
+    "totalSpentCNY": 69407.09,
     "firstEntry": "2026-06-20",
     "lastEntry": "2027-01-02"
   }
